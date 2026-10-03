@@ -4,9 +4,9 @@ class CliForYnab < Formula
 
   desc "JSON CLI for YNAB budgets, categorization, targets, and spending reports"
   homepage "https://github.com/dtour/cli-for-ynab"
-  url "https://github.com/dtour/cli-for-ynab/releases/download/v0.2.0/cli_for_ynab-0.2.0-py3-none-any.whl", using: :nounzip
-  version "0.2.0"
-  sha256 "cbf11aa8970e62eb6b0f262996261e1571d12710af9bbafe6478a5ed53da6ca7"
+  url "https://github.com/dtour/cli-for-ynab/releases/download/v0.2.1/cli_for_ynab-0.2.1-py3-none-any.whl", using: :nounzip
+  version "0.2.1"
+  sha256 "4a164c80309c4813c69cacb165b3a4a66dfa0163f3462e733f352694838cb649"
   license "MIT"
 
   depends_on macos: :sonoma
@@ -140,11 +140,11 @@ class CliForYnab < Formula
         venv.pip_install Dir["*.whl"]
       end
     end
-    venv.pip_install_and_link buildpath/"cli_for_ynab-0.2.0-py3-none-any.whl"
+    venv.pip_install_and_link buildpath/"cli_for_ynab-0.2.1-py3-none-any.whl"
   end
 
   test do
-    assert_equal "0.2.0", shell_output("#{bin}/ynab --version").strip
+    assert_equal "0.2.1", shell_output("#{bin}/ynab --version").strip
     assert_match "categorization automatically", shell_output("#{bin}/ynab guide")
     catalog = JSON.parse(shell_output("#{bin}/ynab api list"))
     assert_equal 44, catalog.dig("data", "count")
