@@ -4,9 +4,9 @@ class CliForYnab < Formula
 
   desc "JSON CLI for YNAB budgets, categorization, targets, and spending reports"
   homepage "https://github.com/dtour/cli-for-ynab"
-  url "https://github.com/dtour/cli-for-ynab/releases/download/v0.2.1/cli_for_ynab-0.2.1-py3-none-any.whl", using: :nounzip
-  version "0.2.1"
-  sha256 "4a164c80309c4813c69cacb165b3a4a66dfa0163f3462e733f352694838cb649"
+  url "https://github.com/dtour/cli-for-ynab/releases/download/v0.3.0/cli_for_ynab-0.3.0-py3-none-any.whl", using: :nounzip
+  version "0.3.0"
+  sha256 "e18e1787ad8d6055a9645fa3e74bee75b955faddf317773900ec8e17e7bb692d"
   license "MIT"
 
   depends_on macos: :sonoma
@@ -23,8 +23,8 @@ class CliForYnab < Formula
   end
 
   resource "certifi" do
-    url "https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl", using: :nounzip
-    sha256 "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775"
+    url "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl", using: :nounzip
+    sha256 "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
   end
 
   resource "jaraco-classes" do
@@ -129,8 +129,8 @@ class CliForYnab < Formula
   end
 
   resource "ynab" do
-    url "https://files.pythonhosted.org/packages/62/5e/3b8ac92a85d193822f227f7aa9d9fd220a84640b5d4c52d1f634c4d88697/ynab-4.4.0-py3-none-any.whl", using: :nounzip
-    sha256 "0dd65f2f4ddccb057af4efaf4b07725cc49abcabd8c85f079234916fcf8c6ee9"
+    url "https://files.pythonhosted.org/packages/4b/59/7b77daec68b59c9201ba6abf6e3eec2c9f401f796020d9c6dbd6b5b7519c/ynab-6.0.0-py3-none-any.whl", using: :nounzip
+    sha256 "b61628ea3b9af48d3990ce01c8afea7c4b5aa38e956e084315d7c034225e3409"
   end
 
   def install
@@ -140,11 +140,11 @@ class CliForYnab < Formula
         venv.pip_install Dir["*.whl"]
       end
     end
-    venv.pip_install_and_link buildpath/"cli_for_ynab-0.2.1-py3-none-any.whl"
+    venv.pip_install_and_link buildpath/"cli_for_ynab-0.3.0-py3-none-any.whl"
   end
 
   test do
-    assert_equal "0.2.1", shell_output("#{bin}/ynab --version").strip
+    assert_equal "0.3.0", shell_output("#{bin}/ynab --version").strip
     assert_match "categorization automatically", shell_output("#{bin}/ynab guide")
     catalog = JSON.parse(shell_output("#{bin}/ynab api list"))
     assert_equal 44, catalog.dig("data", "count")
